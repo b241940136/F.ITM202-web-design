@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лаб 6 - JavaScript | Баавгай хөдөлгөх</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #dff3d6;
+      overflow: hidden;
+    }
+    #info {
+      position: fixed;
+      right: 12px;
+      top: 12px;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      z-index: 2;
+    }
+    #bear {
+      transition: left 0.15s, top 0.15s;
+    }
+  </style>
+</head>
+<body>
+  <div id="info">
+    <b>Удирдлага:</b> W / A / S / D эсвэл сумтай товч<br>
+    Байрлал: <span id="pos">0, 0</span><br>
+    Алхам: <span id="steps">0</span>
+  </div>
+
+  <img src="bear.png" id="bear" alt="Баавгай" style="width: 80px; height: 80px; position: absolute; left: 0; top: 0;">
+
+  <script>
+    var im = document.getElementById('bear');
+    var STEP = 50;      // нэг удаа хөдлөх зай (px)
+    var steps = 0;
+
+    window.addEventListener('load', function () {
+      im.style.position = 'absolute';
+      im.style.left = '0px';
+      im.style.top = '0px';
+      showInfo();
+    });
+
+    // Баавгайг цонхны хүрээнээс гаргахгүй байх
+    function clamp(value, min, max) {
+      return Math.max(min, Math.min(value, max));
+    }
+
+    function move(dx, dy) {
+      var maxX = window.innerWidth - im.offsetWidth;
+      var maxY = window.innerHeight - im.offsetHeight;
+      var x = clamp(parseInt(im.style.left) + dx, 0, maxX);
+      var y = clamp(parseInt(im.style.top) + dy, 0, maxY);
+      im.style.left = x + 'px';
+      im.style.top = y + 'px';
+      steps++;
+      showInfo();
+    }
+
+    function showInfo() {
+      document.getElementById('pos').textContent = parseInt(im.style.left) + ', ' + parseInt(im.style.top);
+      document.getElementById('steps').textContent = steps;
+    }
+
+    document.onkeydown = function (e) {
+      switch (e.key) {
+        case 'a':
+        case 'A':
+        case 'ArrowLeft':
+          move(-STEP, 0);
+          break;
+        case 'd':
+        case 'D':
+        case 'ArrowRight':
+          move(STEP, 0);
+          break;
+        case 'w':
+        case 'W':
+        case 'ArrowUp':
+          move(0, -STEP);
+          break;
+        case 's':
+        case 'S':
+        case 'ArrowDown':
+          move(0, STEP);
+          break;
+        default:
+          return;
+      }
+      e.preventDefault();
+    };
+  </script>
+</body>
+</html>

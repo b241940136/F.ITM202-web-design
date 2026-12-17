@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лаб 1 - Developer Tools</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; background: #f4f6f8; color: #222; }
+    .card { background: #fff; padding: 20px; border-radius: 8px; max-width: 600px; box-shadow: 0 2px 6px rgba(0,0,0,.1); }
+    #title { color: #1a5fb4; }
+    .note { color: #666; font-size: 14px; }
+    button { padding: 8px 16px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1 id="title">Developer Tools дасгал</h1>
+    <p class="note">Энэ хуудсыг F12 (эсвэл Ctrl+Shift+I) дарж DevTools-оор шалгана.</p>
+    <p id="counter">Товч дарсан тоо: 0</p>
+    <button id="btn">Дар</button>
+    <button id="save">localStorage-д хадгалах</button>
+    <ul id="list">
+      <li>HTML бүтэц - Elements таб</li>
+      <li>CSS загвар - Styles хэсэг</li>
+      <li>JavaScript - Console таб</li>
+      <li>Хүсэлтүүд - Network таб</li>
+    </ul>
+  </div>
+
+  <script>
+    let count = 0;
+    console.log('Лаб 1: хуудас ачааллаа');
+    console.info('Console дээр count хувьсагчийг шалгаж болно.');
+
+    document.getElementById('btn').addEventListener('click', function () {
+      count++;
+      document.getElementById('counter').textContent = 'Товч дарсан тоо: ' + count;
+      console.log('Товч дарагдлаа:', count);
+      if (count === 5) {
+        console.warn('5 удаа дарлаа!');
+      }
+    });
+
+    document.getElementById('save').addEventListener('click', function () {
+      localStorage.setItem('lab1_count', count);
+      console.table({ key: 'lab1_count', value: count });
+    });
+
+    // Network таб дээр харагдах хүсэлт
+    fetch('index.html').then(function (r) {
+      console.log('Network хүсэлтийн статус:', r.status);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лаб 4 - CSS | Х.Дөлгөөн</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Дотоод (internal) CSS */
+    .internal-demo { border-left: 4px solid var(--accent); padding-left: 10px; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="logo">Х.Дөлгөөн</div>
+    <nav>
+      <ul class="menu">
+        <li><a href="#selectors" class="active">Selector</a></li>
+        <li><a href="#box">Box model</a></li>
+        <li><a href="#flex">Flexbox</a></li>
+        <li><a href="#grid">Grid</a></li>
+        <li><a href="#position">Position</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="selectors">
+      <h2>1. Selector-ууд</h2>
+      <p>Таг сонгогч: бүх <code>p</code> элемент саарал өнгөтэй.</p>
+      <p class="highlight">Класс сонгогч: <code>.highlight</code></p>
+      <p id="unique">ID сонгогч: <code>#unique</code></p>
+      <p style="color: darkgreen;">Шугаман (inline) CSS</p>
+      <p class="internal-demo">Дотоод (internal) CSS</p>
+      <ul class="list">
+        <li>Эхний элемент (:first-child)</li>
+        <li>Хоёр дахь</li>
+        <li>Гурав дахь</li>
+        <li>Сүүлийн элемент (:last-child)</li>
+      </ul>
+      <p>Хулганаар <a href="#" class="hover-link">энэ холбоос</a> дээр очиход өнгө нь солигдоно (:hover).</p>
+    </section>
+
+    <section id="box">
+      <h2>2. Box model</h2>
+      <div class="box">margin: 20px; border: 3px; padding: 20px; width: 250px</div>
+      <div class="box border-box">box-sizing: border-box</div>
+    </section>
+
+    <section id="flex">
+      <h2>3. Flexbox - ур чадварын картууд</h2>
+      <div class="flex-row">
+        <div class="card"><h3>HTML</h3><p>Хуудасны бүтэц</p></div>
+        <div class="card"><h3>CSS</h3><p>Загвар, байрлал</p></div>
+        <div class="card"><h3>JavaScript</h3><p>Интерактив байдал</p></div>
+        <div class="card"><h3>PHP</h3><p>Сервер талын хэл</p></div>
+      </div>
+    </section>
+
+    <section id="grid">
+      <h2>4. Grid - хуудасны бүтэц</h2>
+      <div class="grid-layout">
+        <div class="g-header">Header</div>
+        <div class="g-sidebar">Sidebar</div>
+        <div class="g-content">Content</div>
+        <div class="g-footer">Footer</div>
+      </div>
+    </section>
+
+    <section id="position">
+      <h2>5. Position, transition, transform</h2>
+      <div class="relative-box">
+        position: relative
+        <span class="absolute-badge">absolute</span>
+      </div>
+      <button class="btn">Transition товч</button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    &copy; 2026 Х.Дөлгөөн - Лаб 4 CSS
+  </footer>
+</body>
+</html>

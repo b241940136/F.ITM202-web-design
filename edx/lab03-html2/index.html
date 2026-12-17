@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лаб 3 - HTML 2 | Х.Дөлгөөн</title>
+</head>
+<body>
+  <!-- Семантик тагууд -->
+  <header>
+    <h1>Х.Дөлгөөн - Танилцуулга</h1>
+    <nav>
+      <a href="#schedule">Хичээлийн хуваарь</a> |
+      <a href="#form">Бүртгэлийн форм</a> |
+      <a href="#media">Медиа</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="schedule">
+      <h2>Хичээлийн хуваарь (хүснэгт)</h2>
+      <table border="1" cellpadding="6" cellspacing="0">
+        <caption>2026-2027 оны намрын улирал</caption>
+        <thead>
+          <tr>
+            <th>Цаг</th>
+            <th>Даваа</th>
+            <th>Мягмар</th>
+            <th>Лхагва</th>
+            <th>Пүрэв</th>
+            <th>Баасан</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>08:00</td>
+            <td rowspan="2">Веб зохиомж (лекц)</td>
+            <td>Өгөгдлийн бүтэц</td>
+            <td>Сүлжээний удирдлага</td>
+            <td rowspan="2">Веб зохиомж (лаб)</td>
+            <td>Англи хэл</td>
+          </tr>
+          <tr>
+            <td>09:40</td>
+            <td>Өгөгдлийн бүтэц (лаб)</td>
+            <td>ХКХ</td>
+            <td>Математик</td>
+          </tr>
+          <tr>
+            <td>11:20</td>
+            <td colspan="5" align="center">Цайны завсарлага</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="6">Нийт 4 үндсэн хичээл</td>
+          </tr>
+        </tfoot>
+      </table>
+    </section>
+
+    <section id="form">
+      <h2>Бүртгэлийн форм</h2>
+      <form action="#" method="post">
+        <fieldset>
+          <legend>Хувийн мэдээлэл</legend>
+          <p>
+            <label for="lastname">Овог:</label>
+            <input type="text" id="lastname" name="lastname" placeholder="Овог" required>
+          </p>
+          <p>
+            <label for="firstname">Нэр:</label>
+            <input type="text" id="firstname" name="firstname" placeholder="Нэр" required>
+          </p>
+          <p>
+            <label for="email">И-мэйл:</label>
+            <input type="email" id="email" name="email" placeholder="name@example.com">
+          </p>
+          <p>
+            <label for="password">Нууц үг:</label>
+            <input type="password" id="password" name="password" minlength="6">
+          </p>
+          <p>
+            <label for="birthday">Төрсөн огноо:</label>
+            <input type="date" id="birthday" name="birthday">
+          </p>
+          <p>
+            <label for="phone">Утас:</label>
+            <input type="tel" id="phone" name="phone" pattern="[0-9]{8}" placeholder="99112233">
+          </p>
+          <p>
+            <label for="age">Нас:</label>
+            <input type="number" id="age" name="age" min="16" max="60">
+          </p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Сонголтууд</legend>
+          <p>Хүйс:
+            <input type="radio" id="male" name="gender" value="male"><label for="male">Эрэгтэй</label>
+            <input type="radio" id="female" name="gender" value="female"><label for="female">Эмэгтэй</label>
+          </p>
+          <p>Сонирхол:
+            <input type="checkbox" id="web" name="interest[]" value="web"><label for="web">Веб</label>
+            <input type="checkbox" id="mobile" name="interest[]" value="mobile"><label for="mobile">Мобайл</label>
+            <input type="checkbox" id="ai" name="interest[]" value="ai"><label for="ai">AI</label>
+          </p>
+          <p>
+            <label for="course">Курс:</label>
+            <select id="course" name="course">
+              <option value="1">1-р курс</option>
+              <option value="2" selected>2-р курс</option>
+              <option value="3">3-р курс</option>
+              <option value="4">4-р курс</option>
+            </select>
+          </p>
+          <p>
+            <label for="color">Дуртай өнгө:</label>
+            <input type="color" id="color" name="color" value="#1a5fb4">
+            <label for="level">Веб мэдлэг:</label>
+            <input type="range" id="level" name="level" min="0" max="10">
+          </p>
+          <p>
+            <label for="cv">CV файл:</label>
+            <input type="file" id="cv" name="cv">
+          </p>
+          <p>
+            <label for="about">Өөрийн тухай:</label><br>
+            <textarea id="about" name="about" rows="4" cols="40"></textarea>
+          </p>
+        </fieldset>
+        <input type="submit" value="Илгээх">
+        <input type="reset" value="Цэвэрлэх">
+      </form>
+    </section>
+
+    <section id="media">
+      <h2>Медиа элементүүд</h2>
+      <article>
+        <h3>Зураг ба тайлбар</h3>
+        <figure>
+          <img src="https://picsum.photos/400/200" alt="Жишээ зураг" width="400" height="200">
+          <figcaption>Зураг 1. Жишээ зураг</figcaption>
+        </figure>
+      </article>
+      <article>
+        <h3>Видео</h3>
+        <video width="400" controls>
+          <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+          Таны хөтөч видео дэмжихгүй байна.
+        </video>
+      </article>
+      <article>
+        <h3>Газрын зураг (iframe)</h3>
+        <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=104.03%2C49.01%2C104.10%2C49.05&amp;layer=mapnik"
+          width="400" height="250" title="Эрдэнэт хот"></iframe>
+      </article>
+    </section>
+  </main>
+
+  <aside>
+    <p><strong>Зөвлөмж:</strong> Семантик тагууд (header, nav, main, section, article, aside, footer) нь хуудасны бүтцийг ойлгомжтой болгодог.</p>
+  </aside>
+
+  <footer>
+    <p>&copy; 2026 Х.Дөлгөөн | <a href="mailto:example@gmail.com">example@gmail.com</a></p>
+  </footer>
+</body>
+</html>
